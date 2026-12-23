@@ -23,10 +23,26 @@ The agent runs on a server. When it needs your phone, it uses the same functions
 
 Lanyard plans your day at a conference. You can do everything by hand, or ask for it.
 
-| 1. Import | 2. Decide | 3. Approve | 4. Go |
-|---|---|---|---|
-| <img src="docs/images/step_import.webp" width="200" alt="The importer has read two pages of a website and asks which day to import"> | <img src="docs/images/step_ask.webp" width="200" alt="The assistant shows two talks that overlap and asks which one you prefer"> | <img src="docs/images/step_approve.webp" width="200" alt="The assistant asks for permission to set reminders for six talks"> | <img src="docs/images/step_my_day.webp" width="200" alt="My Day shows six saved talks, no clashes, and six reminders"> |
-| An agent reads the website of a conference and finds the agenda. | Another agent plans your day. When two good talks clash, it asks you. | It stars talks at once, with Undo. Reminders need your permission. | The plan is in the app, next to what you added by hand. |
+<table>
+<tr>
+<th width="25%">1. Import</th>
+<th width="25%">2. Decide</th>
+<th width="25%">3. Approve</th>
+<th width="25%">4. Go</th>
+</tr>
+<tr>
+<td><img src="docs/images/step_import.webp" width="100%" alt="The importer has read two pages of a website and asks which day to import"></td>
+<td><img src="docs/images/step_ask.webp" width="100%" alt="The assistant shows two talks that overlap and asks which one you prefer"></td>
+<td><img src="docs/images/step_approve.webp" width="100%" alt="The assistant asks for permission to set reminders for six talks"></td>
+<td><img src="docs/images/step_my_day.webp" width="100%" alt="My Day shows six saved talks, no clashes, and six reminders"></td>
+</tr>
+<tr>
+<td valign="top">An agent reads the website of a conference and finds the agenda.</td>
+<td valign="top">Another agent plans your day. When two good talks clash, it asks you.</td>
+<td valign="top">It stars talks at once, with Undo. Reminders need your permission.</td>
+<td valign="top">The plan is in the app, next to what you added by hand.</td>
+</tr>
+</table>
 
 *All the images show demo mode: the model is scripted, and the agents and tools are real.*
 
