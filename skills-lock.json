@@ -1,0 +1,69 @@
+{
+  "skills": {
+    "dart-run-static-analysis": {
+      "commit": "f8b0bb938461e87c0fd0bd440f9777b7febc6c76",
+      "computedHash": "fa93216b2e985fe86cffbc7f9734361205cbe6c7c8d46b21a87beea19bea2066",
+      "installMode": "copy",
+      "skillPath": "skills/dart-run-static-analysis/SKILL.md",
+      "source": "dart-lang/skills",
+      "sourceType": "github"
+    },
+    "dart-use-pattern-matching": {
+      "commit": "f8b0bb938461e87c0fd0bd440f9777b7febc6c76",
+      "computedHash": "f04e10a491637ab3ffaa4fa49964090d03e8521c9eff7410f7bd37c7eb3d40a7",
+      "installMode": "copy",
+      "skillPath": "skills/dart-use-pattern-matching/SKILL.md",
+      "source": "dart-lang/skills",
+      "sourceType": "github"
+    },
+    "developing-genkit-dart": {
+      "commit": "800a8dc94c0853ddf23b9efd788eb95390b3f8e6",
+      "computedHash": "0448f2affb57ef574b1571adbd8971ee9ed9a04b473de6dbd2d1fe8717c40f5e",
+      "installMode": "copy",
+      "skillPath": "skills/cloud/developing-genkit-dart/SKILL.md",
+      "source": "google/skills",
+      "sourceType": "github"
+    },
+    "flutter-add-widget-test": {
+      "commit": "4525385100af3536abbe04230bcf2fea265ae56d",
+      "computedHash": "df34823a43c0cc527aa460db1fe3dbf4f7591a58f7833d54da2c88588c740a59",
+      "installMode": "copy",
+      "skillPath": "skills/flutter-add-widget-test/SKILL.md",
+      "source": "flutter/agent-plugins",
+      "sourceType": "github"
+    },
+    "flutter-build-responsive-layout": {
+      "commit": "4525385100af3536abbe04230bcf2fea265ae56d",
+      "computedHash": "a4608026ed8a5140e228cf9c1381495c648d9ada8d23444e97ecbb9352044def",
+      "installMode": "copy",
+      "skillPath": "skills/flutter-build-responsive-layout/SKILL.md",
+      "source": "flutter/agent-plugins",
+      "sourceType": "github"
+    },
+    "flutter-fix-layout-issues": {
+      "commit": "4525385100af3536abbe04230bcf2fea265ae56d",
+      "computedHash": "66c9d468f894704bfd760c9c6f60651e634fadb099f1977ab9d4e2bf73eb5fc1",
+      "installMode": "copy",
+      "skillPath": "skills/flutter-fix-layout-issues/SKILL.md",
+      "source": "flutter/agent-plugins",
+      "sourceType": "github"
+    },
+    "marionette-flutter-drive-app": {
+      "commit": "6758ebac1cc0a660f4ec568701d3445bcde983cd",
+      "computedHash": "af1d3bc1122e692a3d6d4c2df52559aa756856119a35a604e279e97577a9a3f0",
+      "installMode": "copy",
+      "skillPath": "packages/marionette_flutter/skills/marionette-flutter-drive-app/SKILL.md",
+      "source": "leancodepl/marionette_mcp",
+      "sourceType": "github"
+    },
+    "marionette-flutter-setup": {
+      "commit": "6758ebac1cc0a660f4ec568701d3445bcde983cd",
+      "computedHash": "c2d2af054073d023181dbb1f3af280cd7e9dfc840328cecaff31a2636f4de1af",
+      "installMode": "copy",
+      "skillPath": "packages/marionette_flutter/skills/marionette-flutter-setup/SKILL.md",
+      "source": "leancodepl/marionette_mcp",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

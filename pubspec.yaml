@@ -1,0 +1,11 @@
+name: flutter_genkit_fullstack_agent
+description: A full-stack agent example with Flutter, Dart and Genkit.
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+workspace:
+  - app
+  - server
+  - packages/conference_contract

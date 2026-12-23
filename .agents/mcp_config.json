@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "dart": {
+      "command": "fvm",
+      "args": ["dart", "mcp-server"]
+    },
+    "marionette": {
+      "command": "fvm",
+      "args": ["dart", "run", "marionette_mcp@1.1.0"]
+    }
+  }
+}

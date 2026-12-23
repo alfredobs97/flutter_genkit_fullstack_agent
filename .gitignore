@@ -1,0 +1,12 @@
+.fvm/
+.dart_tool/
+.packages
+build/
+coverage/
+.genkit/
+.env
+*.log
+.DS_Store
+.idea/
+*.iml
+.flutter-plugins-dependencies

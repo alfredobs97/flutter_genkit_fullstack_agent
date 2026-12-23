@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(fvm flutter analyze *)",
+      "Bash(fvm flutter test *)",
+      "Bash(fvm dart analyze *)",
+      "Bash(fvm dart test *)",
+      "Bash(fvm dart format *)"
+    ],
+    "deny": ["Read(//**/.env)"]
+  }
+}

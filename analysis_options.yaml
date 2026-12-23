@@ -1,0 +1,8 @@
+include: package:lints/recommended.yaml
+
+analyzer:
+  exclude:
+    - "**/*.g.dart"
+  errors:
+    # Genkit agents live behind experimental entry points. We accept the churn.
+    experimental_member_use: ignore

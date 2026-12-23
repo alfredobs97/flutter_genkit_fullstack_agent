@@ -1,0 +1,39 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "App",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "app",
+      "program": "lib/main.dart"
+    },
+    {
+      "name": "Server: demo (no API key)",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "server",
+      "program": "bin/server.dart",
+      "args": ["--demo"]
+    },
+    {
+      "name": "Server: Gemini (key in server/.env)",
+      "type": "dart",
+      "request": "launch",
+      "cwd": "server",
+      "program": "bin/server.dart"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "App + demo server",
+      "configurations": ["Server: demo (no API key)", "App"],
+      "stopAll": true
+    },
+    {
+      "name": "App + Gemini server",
+      "configurations": ["Server: Gemini (key in server/.env)", "App"],
+      "stopAll": true
+    }
+  ]
+}

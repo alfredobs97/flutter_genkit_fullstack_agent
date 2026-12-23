@@ -1,0 +1,12 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - macos/**
+  errors:
+    # Genkit agents live behind experimental entry points. We accept the churn.
+    experimental_member_use: ignore
