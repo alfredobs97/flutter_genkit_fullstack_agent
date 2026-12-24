@@ -2,9 +2,9 @@ import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
 
-import '../agent/activity_log.dart';
-import 'sticker.dart';
-import 'theme.dart';
+import '../../agent/activity_log.dart';
+import '../design/sticker.dart';
+import '../design/theme.dart';
 
 /// Shows which agent took each step, and where it ran.
 class UnderTheHood extends StatelessWidget {

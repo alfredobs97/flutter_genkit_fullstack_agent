@@ -311,7 +311,7 @@ ai.defineInterrupt(
 
 ### 3. Execute: the app calls a function it already has
 
-The star button, from [`star_button.dart`](app/lib/ui/star_button.dart):
+The star button, from [`star_button.dart`](app/lib/ui/programme/star_button.dart):
 
 ```dart
 void toggleStar(ConferenceStore store, Talk talk) => store.isFavorite(talk.id)
@@ -388,7 +388,12 @@ for (var round = 0; response.interrupts.isNotEmpty; round++) {
 ├── app/lib/
 │   ├── data/                       What the app can do, with or without an agent
 │   ├── agent/                      The hand-over, the loop, and the device tools
-│   └── ui/                         Screens and widgets
+│   └── ui/
+│       ├── home/                   Arranges the panes for each window size
+│       ├── programme/              The agenda, My Day, and the talks
+│       ├── assistant/              The chat, its cards, and Under the hood
+│       ├── import/                 From a web address to an agenda
+│       └── design/                 Theme, layout, and shared widgets
 └── docs/                           The ideas behind the design, and how to check the app
 ```
 

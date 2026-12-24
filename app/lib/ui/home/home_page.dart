@@ -2,21 +2,21 @@ import 'package:conference_contract/conference_contract.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../agent/agents.dart';
-import '../data/conference_store.dart';
+import '../../agent/agents.dart';
+import '../../data/conference_store.dart';
+import '../assistant/assistant_panel.dart';
+import '../assistant/under_the_hood.dart';
+import '../design/layout.dart';
+import '../design/pane.dart';
+import '../design/sticker.dart';
+import '../import/import_dialog.dart';
+import '../programme/agenda_page.dart';
+import '../programme/my_day_page.dart';
+import '../programme/programme_selection.dart';
+import '../programme/talk_details.dart';
 import 'about_me_dialog.dart';
-import 'agenda_page.dart';
-import 'agenda_view.dart';
-import 'assistant_panel.dart';
-import 'import_dialog.dart';
-import 'layout.dart';
-import 'my_day_page.dart';
 import 'navigation.dart';
-import 'pane.dart';
 import 'shared_pane.dart';
-import 'sticker.dart';
-import 'talk_badge.dart';
-import 'under_the_hood.dart';
 import 'welcome.dart';
 
 /// Owns what the person is doing, and arranges the same few panes for each
@@ -31,7 +31,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  final _view = AgendaView();
+  final _view = ProgrammeSelection();
   final _assistantKey = GlobalKey();
   final _assistantFocus = FocusNode(canRequestFocus: false);
   final _talkFocus = FocusNode(canRequestFocus: false);
@@ -123,7 +123,7 @@ class _HomePageState extends State<HomePage> {
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      builder: (context) => TalkBadge(
+      builder: (context) => TalkDetails(
         agents: _agents,
         talk: talk,
         onClose: () => Navigator.pop(context),
@@ -197,7 +197,7 @@ class _HomePageState extends State<HomePage> {
   Widget _talk(Talk talk) => Focus(
     focusNode: _talkFocus,
     child: Pane(
-      child: TalkBadge(agents: _agents, talk: talk, onClose: _closeTalk),
+      child: TalkDetails(agents: _agents, talk: talk, onClose: _closeTalk),
     ),
   );
 

@@ -8,8 +8,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'agent/agents.dart';
 import 'data/conference_store.dart';
 import 'data/reminders.dart';
-import 'ui/home_page.dart';
-import 'ui/theme.dart';
+import 'ui/design/theme.dart';
+import 'ui/home/home_page.dart';
 
 Future<void> main() async {
   if (kDebugMode) {

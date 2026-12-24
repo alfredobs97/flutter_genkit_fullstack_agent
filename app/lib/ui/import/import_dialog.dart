@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../agent/agents.dart';
+import '../../agent/agents.dart';
+import '../design/layout.dart';
 import 'import_panel.dart';
-import 'layout.dart';
 
 /// Replaces the open conference. Closing it stops the import.
 Future<void> showImportDialog(BuildContext context, Agents agents) async {

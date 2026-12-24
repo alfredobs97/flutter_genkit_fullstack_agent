@@ -3,13 +3,14 @@ import 'dart:math';
 import 'package:conference_contract/conference_contract.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../data/conference_store.dart';
-import '../data/talk_times.dart';
-import 'layout.dart';
-import 'sticker.dart';
+import '../../data/conference_store.dart';
+import '../../data/talk_times.dart';
+import '../design/layout.dart';
+import '../design/sticker.dart';
+import '../design/theme.dart';
+import 'break_sticker.dart';
 import 'talk_block.dart';
-import 'talk_notes.dart';
-import 'theme.dart';
+import 'time_labels.dart';
 
 /// One day with a column per room.
 class AgendaGrid extends StatelessWidget {

@@ -69,9 +69,10 @@ class Agents {
     importer.startOver();
   }
 
-  /// The hand-over. What was said about the old agenda is worth nothing now.
+  /// The hand-over, once the person accepts. The importer is done, and what was
+  /// said about the old agenda is worth nothing now.
   void openConference(Conference conference) {
-    review.value = null;
+    cancelImport();
     store.openConference(conference);
     planner.startOver();
   }

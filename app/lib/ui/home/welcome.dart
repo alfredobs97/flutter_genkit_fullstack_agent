@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../agent/agents.dart';
+import '../../agent/agents.dart';
+import '../assistant/under_the_hood.dart';
+import '../design/layout.dart';
+import '../design/pane.dart';
+import '../design/sticker.dart';
+import '../import/import_panel.dart';
 import 'about_me_dialog.dart';
-import 'import_panel.dart';
-import 'layout.dart';
-import 'pane.dart';
-import 'sticker.dart';
-import 'under_the_hood.dart';
 
 /// First run: an empty badge waiting for a conference.
 class Welcome extends StatefulWidget {

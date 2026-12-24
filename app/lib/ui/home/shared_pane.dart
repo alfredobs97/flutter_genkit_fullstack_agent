@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'pane.dart';
-import 'pill_tabs.dart';
+import '../design/pane.dart';
+import '../design/pill_tabs.dart';
 
 /// A talk and the assistant that take turns in one pane.
 class SharedPane extends StatelessWidget {

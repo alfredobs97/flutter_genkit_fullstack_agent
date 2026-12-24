@@ -2,11 +2,11 @@ import 'package:conference_contract/conference_contract.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lanyard/ui/agenda_grid.dart';
-import 'package:lanyard/ui/sticker.dart';
-import 'package:lanyard/ui/talk_block.dart';
-import 'package:lanyard/ui/talk_tile.dart';
-import 'package:lanyard/ui/theme.dart';
+import 'package:lanyard/ui/design/sticker.dart';
+import 'package:lanyard/ui/design/theme.dart';
+import 'package:lanyard/ui/programme/agenda_grid.dart';
+import 'package:lanyard/ui/programme/talk_block.dart';
+import 'package:lanyard/ui/programme/talk_tile.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'support/app_harness.dart';

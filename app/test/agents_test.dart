@@ -366,6 +366,7 @@ void main() {
       expect(store.conference!.toJson(), other.toJson());
       expect(store.favoriteTalkIds, isEmpty);
       expect(agents.planner.items, isEmpty);
+      expect(agents.importer.items, isEmpty);
       expect(agents.review.value, isNull);
     });
 

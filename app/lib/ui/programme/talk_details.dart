@@ -1,17 +1,17 @@
 import 'package:conference_contract/conference_contract.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../agent/agents.dart';
-import '../data/talk_times.dart';
+import '../../agent/agents.dart';
+import '../../data/talk_times.dart';
+import '../design/sticker.dart';
+import '../design/theme.dart';
 import 'room_colors.dart';
 import 'star_button.dart';
-import 'sticker.dart';
 import 'talk_notes.dart';
-import 'theme.dart';
 
 /// Everything about one talk. It fills a sheet or a pane.
-class TalkBadge extends StatelessWidget {
-  const TalkBadge({
+class TalkDetails extends StatelessWidget {
+  const TalkDetails({
     super.key,
     required this.agents,
     required this.talk,

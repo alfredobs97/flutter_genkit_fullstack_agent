@@ -5,7 +5,7 @@ import 'package:conference_contract/conference_contract.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lanyard/data/conference_store.dart';
 import 'package:lanyard/data/reminders.dart';
-import 'package:lanyard/ui/import_form.dart';
+import 'package:lanyard/ui/import/import_form.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/fakes.dart';

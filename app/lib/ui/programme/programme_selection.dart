@@ -1,13 +1,13 @@
 import 'package:conference_contract/conference_contract.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../data/conference_store.dart';
-import '../data/talk_times.dart';
+import '../../data/conference_store.dart';
+import '../../data/talk_times.dart';
 
 /// What the person is looking at in the programme.
 ///
 /// The home page owns it, so it survives every change of layout.
-class AgendaView extends ChangeNotifier {
+class ProgrammeSelection extends ChangeNotifier {
   final search = TextEditingController();
   DateTime? _day;
   String? room;

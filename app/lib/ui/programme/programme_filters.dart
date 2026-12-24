@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../data/conference_store.dart';
-import '../data/talk_times.dart';
-import 'agenda_view.dart';
-import 'pill_tabs.dart';
+import '../../data/conference_store.dart';
+import '../../data/talk_times.dart';
+import '../design/pill_tabs.dart';
+import 'programme_selection.dart';
 import 'room_colors.dart';
 
 /// A menu, because big conferences have dozens of rooms.
@@ -11,7 +11,7 @@ class RoomFilter extends StatelessWidget {
   const RoomFilter({super.key, required this.store, required this.view});
 
   final ConferenceStore store;
-  final AgendaView view;
+  final ProgrammeSelection view;
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +48,7 @@ class DayTabs extends StatelessWidget {
   const DayTabs({super.key, required this.store, required this.view});
 
   final ConferenceStore store;
-  final AgendaView view;
+  final ProgrammeSelection view;
 
   @override
   Widget build(BuildContext context) {

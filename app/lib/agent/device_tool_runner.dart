@@ -85,7 +85,8 @@ class DeviceToolRunner {
   Future<Map<String, dynamic>> _askUser(AskUserInput input) async {
     final question = Question(input);
     show(question);
-    // Resumes when a button of `QuestionCard` in ui/request_cards.dart replies.
+    // Resumes when a button of `QuestionCard` replies, see
+    // ui/assistant/request_cards.dart.
     final answer = await question.answered;
     _log(Actor.you, answer == null ? 'Skipped' : 'Answered "$answer"');
     return AskUserOutput(answer: answer).toJson();

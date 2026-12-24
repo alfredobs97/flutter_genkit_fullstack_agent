@@ -2,16 +2,16 @@ import 'package:conference_contract/conference_contract.dart';
 import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../agent/agents.dart';
-import '../data/conference_store.dart';
-import '../data/talk_times.dart';
+import '../../agent/agents.dart';
+import '../../data/conference_store.dart';
+import '../../data/talk_times.dart';
+import '../design/layout.dart';
+import '../design/sticker.dart';
 import 'agenda_grid.dart';
-import 'agenda_view.dart';
-import 'layout.dart';
 import 'page_header.dart';
 import 'programme_filters.dart';
+import 'programme_selection.dart';
 import 'room_colors.dart';
-import 'sticker.dart';
 import 'talk_notes.dart';
 import 'talk_tile.dart';
 
@@ -26,7 +26,7 @@ class AgendaPage extends StatefulWidget {
   });
 
   final Agents agents;
-  final AgendaView view;
+  final ProgrammeSelection view;
   final ValueChanged<Talk> onOpen;
   final String? selectedId;
   final List<Widget> actions;
@@ -43,7 +43,7 @@ class _AgendaPageState extends State<AgendaPage> {
   bool _placing = false;
 
   ConferenceStore get _store => widget.agents.store;
-  AgendaView get _view => widget.view;
+  ProgrammeSelection get _view => widget.view;
 
   bool _matches(Talk talk) {
     if (_view.room != null && talk.room != _view.room) return false;

@@ -1,13 +1,13 @@
 import 'package:conference_contract/conference_contract.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../agent/agents.dart';
-import '../agent/chat_items.dart';
-import '../data/talk_times.dart';
-import 'chat_cards.dart';
-import 'device_card.dart';
+import '../../agent/agents.dart';
+import '../../agent/chat_items.dart';
+import '../../data/talk_times.dart';
+import '../assistant/chat_cards.dart';
+import '../assistant/run_status.dart';
+import '../design/device_card.dart';
 import 'import_form.dart';
-import 'run_status.dart';
 
 /// From a web address to an agenda: form, live progress and review.
 class ImportPanel extends StatelessWidget {
@@ -19,9 +19,7 @@ class ImportPanel extends StatelessWidget {
   final VoidCallback? onOpened;
 
   void _open(Conference conference) {
-    agents
-      ..cancelImport()
-      ..openConference(conference);
+    agents.openConference(conference);
     onOpened?.call();
   }
 

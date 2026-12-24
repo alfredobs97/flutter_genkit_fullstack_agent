@@ -1,7 +1,7 @@
 import 'package:conference_contract/conference_contract.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../data/talk_times.dart';
+import '../../data/talk_times.dart';
 
 /// Returns a new [Commitment], or null when dismissed.
 class CommitmentDialog extends StatefulWidget {

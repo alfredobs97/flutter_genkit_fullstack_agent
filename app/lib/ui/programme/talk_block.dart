@@ -1,13 +1,13 @@
 import 'package:conference_contract/conference_contract.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../data/conference_store.dart';
-import '../data/talk_times.dart';
-import 'layout.dart';
+import '../../data/conference_store.dart';
+import '../../data/talk_times.dart';
+import '../design/layout.dart';
+import '../design/sticker.dart';
+import '../design/theme.dart';
 import 'star_button.dart';
-import 'sticker.dart';
-import 'talk_notes.dart';
-import 'theme.dart';
+import 'time_labels.dart';
 
 /// One talk in the grid.
 class TalkBlock extends StatelessWidget {

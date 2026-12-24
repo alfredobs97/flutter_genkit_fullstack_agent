@@ -1,19 +1,20 @@
 import 'package:conference_contract/conference_contract.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../agent/agents.dart';
-import '../data/conference_store.dart';
-import '../data/talk_times.dart';
-import 'agenda_view.dart';
+import '../../agent/agents.dart';
+import '../../data/conference_store.dart';
+import '../../data/talk_times.dart';
+import '../design/layout.dart';
+import '../design/sticker.dart';
+import '../design/theme.dart';
 import 'commitment_dialog.dart';
-import 'layout.dart';
 import 'page_header.dart';
 import 'programme_filters.dart';
+import 'programme_row.dart';
+import 'programme_selection.dart';
 import 'room_colors.dart';
-import 'sticker.dart';
 import 'talk_notes.dart';
 import 'talk_tile.dart';
-import 'theme.dart';
 
 /// Favorites, commitments and the reasons of the plan in one timeline.
 class MyDayPage extends StatelessWidget {
@@ -29,7 +30,7 @@ class MyDayPage extends StatelessWidget {
   static const _minutesBefore = 10;
 
   final Agents agents;
-  final AgendaView view;
+  final ProgrammeSelection view;
   final ValueChanged<Talk> onOpen;
   final String? selectedId;
   final List<Widget> actions;

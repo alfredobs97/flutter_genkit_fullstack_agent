@@ -2,13 +2,13 @@ import 'package:conference_contract/conference_contract.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../agent/agent_runner.dart';
-import '../agent/agents.dart';
+import '../../agent/agent_runner.dart';
+import '../../agent/agents.dart';
+import '../design/layout.dart';
+import '../design/sticker.dart';
+import '../design/theme.dart';
 import 'chat_cards.dart';
-import 'layout.dart';
 import 'run_status.dart';
-import 'sticker.dart';
-import 'theme.dart';
 import 'under_the_hood.dart';
 
 /// The planner agent, and behind a switch the log of what both agents do.

@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../data/conference_store.dart';
+import '../../data/conference_store.dart';
 
 Future<void> showAboutMe(BuildContext context, ConferenceStore store) async {
   final text = await showDialog<String>(

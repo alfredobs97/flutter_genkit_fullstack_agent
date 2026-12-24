@@ -2,15 +2,15 @@ import 'dart:ui';
 
 import 'package:conference_contract/conference_contract.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lanyard/ui/agenda_grid.dart';
-import 'package:lanyard/ui/assistant_panel.dart';
-import 'package:lanyard/ui/layout.dart';
-import 'package:lanyard/ui/my_day_page.dart';
-import 'package:lanyard/ui/navigation.dart';
-import 'package:lanyard/ui/talk_badge.dart';
-import 'package:lanyard/ui/talk_block.dart';
-import 'package:lanyard/ui/talk_tile.dart';
-import 'package:lanyard/ui/under_the_hood.dart';
+import 'package:lanyard/ui/assistant/assistant_panel.dart';
+import 'package:lanyard/ui/assistant/under_the_hood.dart';
+import 'package:lanyard/ui/design/layout.dart';
+import 'package:lanyard/ui/home/navigation.dart';
+import 'package:lanyard/ui/programme/agenda_grid.dart';
+import 'package:lanyard/ui/programme/my_day_page.dart';
+import 'package:lanyard/ui/programme/talk_block.dart';
+import 'package:lanyard/ui/programme/talk_details.dart';
+import 'package:lanyard/ui/programme/talk_tile.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'support/app_harness.dart';
@@ -44,7 +44,7 @@ void main() {
   final grid = find.byType(AgendaGrid);
   final list = find.byType(TalkTile);
   final chat = find.byType(AssistantPanel);
-  final badge = find.byType(TalkBadge);
+  final badge = find.byType(TalkDetails);
 
   final fiveRooms = withRooms(
     conference,

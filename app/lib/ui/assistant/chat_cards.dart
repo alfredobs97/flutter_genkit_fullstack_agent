@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../agent/chat_items.dart';
-import '../data/conference_store.dart';
-import 'device_card.dart';
+import '../../agent/chat_items.dart';
+import '../../data/conference_store.dart';
+import '../design/device_card.dart';
+import '../design/sticker.dart';
+import '../design/theme.dart';
 import 'request_cards.dart';
-import 'sticker.dart';
-import 'theme.dart';
 
 class ChatItemView extends StatelessWidget {
   const ChatItemView({
