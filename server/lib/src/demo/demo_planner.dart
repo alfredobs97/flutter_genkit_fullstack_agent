@@ -1,6 +1,6 @@
 import 'package:conference_contract/conference_contract.dart';
 
-import '../plan_checker.dart';
+import '../planner/plan_checker.dart';
 import 'demo_model.dart';
 
 const _help =

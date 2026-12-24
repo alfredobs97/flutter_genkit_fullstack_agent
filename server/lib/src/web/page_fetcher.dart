@@ -3,10 +3,10 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
 
+import '../sample_site.dart';
 import 'deadline.dart';
 import 'page_text.dart';
 import 'public_address.dart';
-import 'sample_site.dart';
 
 /// A page the model can read.
 class FetchedPage {

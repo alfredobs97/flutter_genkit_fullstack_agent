@@ -269,7 +269,7 @@ These need a real model and the sample conference. The second column is what the
 
 ### 1. Define: an agent is a prompt, tools, and typed state
 
-From [`planner_agent.dart`](server/lib/src/planner_agent.dart):
+From [`planner_agent.dart`](server/lib/src/planner/planner_agent.dart):
 
 ```dart
 ai.defineAgent(
@@ -364,7 +364,7 @@ for (var round = 0; response.interrupts.isNotEmpty; round++) {
 2. [`conference_store.dart`](app/lib/data/conference_store.dart): a normal Flutter store. It never calls an agent. It only stores the plan that one proposes.
 3. [`device_tool_runner.dart`](app/lib/agent/device_tool_runner.dart): the small layer between the two.
 4. [`agent_runner.dart`](app/lib/agent/agent_runner.dart): the loop. [`agents.dart`](app/lib/agent/agents.dart): the hand-over.
-5. [`importer_agent.dart`](server/lib/src/importer_agent.dart) and [`planner_agent.dart`](server/lib/src/planner_agent.dart): the prompts.
+5. [`importer_agent.dart`](server/lib/src/importer/importer_agent.dart) and [`planner_agent.dart`](server/lib/src/planner/planner_agent.dart): the prompts.
 6. [`server.dart`](server/lib/src/server.dart): how both agents are served over HTTP.
 
 ```text

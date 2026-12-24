@@ -2,9 +2,9 @@ import 'package:conference_contract/conference_contract.dart';
 import 'package:genkit/experimental.dart';
 import 'package:genkit/genkit.dart';
 
-import 'local_time.dart';
-import 'page_fetcher.dart';
-import 'tool_input.dart';
+import '../local_time.dart';
+import '../tool_input.dart';
+import '../web/page_fetcher.dart';
 
 /// The agenda travels with every request, so it needs a limit.
 const _maxSessions = 400;
@@ -46,8 +46,10 @@ List<Tool> defineImporterTools(Genkit ai, PageFetcher fetcher) => [
       final published = previous?.talks ?? const <Talk>[];
 
       final problems = await schemaProblems(_publishAgendaInput, input);
-      if (problems.isEmpty) _dropPlaceholders(input);
-      if (problems.isEmpty) problems.addAll(_agendaProblems(input, published));
+      if (problems.isNotEmpty) return .response(rejected(problems));
+
+      _dropPlaceholders(input);
+      problems.addAll(_agendaProblems(input, published));
       if (problems.isNotEmpty) return .response(rejected(problems));
 
       final talks = [...published, ..._withIds(input, published.length + 1)];
@@ -86,15 +88,12 @@ void _dropPlaceholders(Map<String, dynamic> input) {
   }
 }
 
-String _identity(Object? title, Object? start, Object? room) =>
-    '$title|$start|$room';
-
 /// Returns why [input] can't join the [published] sessions, or an empty list.
 List<String> _agendaProblems(Map<String, dynamic> input, List<Talk> published) {
   final talks = (input['talks'] as List).cast<Map<String, dynamic>>();
   final source = Uri.tryParse(input['sourceUrl'] as String);
-  final seen = {
-    for (final talk in published) _identity(talk.title, talk.start, talk.room),
+  final seen = <(Object?, Object?, Object?)>{
+    for (final talk in published) (talk.title, talk.start, talk.room),
   };
   return [
     if (source == null || !{'http', 'https'}.contains(source.scheme))
@@ -108,7 +107,7 @@ List<String> _agendaProblems(Map<String, dynamic> input, List<Talk> published) {
     for (final talk in talks)
       if (_talkProblem(talk) case final problem?)
         '"${talk['title']}": $problem'
-      else if (!seen.add(_identity(talk['title'], talk['start'], talk['room'])))
+      else if (!seen.add((talk['title'], talk['start'], talk['room'])))
         '"${talk['title']}" is repeated at ${talk['start']}.',
   ];
 }

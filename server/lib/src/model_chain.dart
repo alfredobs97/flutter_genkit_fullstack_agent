@@ -14,6 +14,10 @@ final _log = Logger('conference_server');
 ///
 /// A model that failed rests for a while, so it does not cost a useless request
 /// every time. The last one never rests, because nobody comes after it.
+///
+/// A model that fails halfway leaves its first words in the stream, before the
+/// answer of the next one. The final response is right, so clients must treat
+/// the stream as a preview.
 Model defineModelChain(
   Genkit ai,
   List<ModelRef> models, {

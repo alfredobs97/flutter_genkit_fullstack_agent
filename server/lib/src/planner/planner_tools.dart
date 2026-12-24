@@ -2,8 +2,8 @@ import 'package:conference_contract/conference_contract.dart';
 import 'package:genkit/experimental.dart';
 import 'package:genkit/genkit.dart';
 
+import '../tool_input.dart';
 import 'plan_checker.dart';
-import 'tool_input.dart';
 
 /// Defines the tools that read the agenda and check a plan against it.
 List<Tool> definePlannerTools(Genkit ai) => [

@@ -2,8 +2,8 @@ import 'package:conference_contract/conference_contract.dart';
 import 'package:genkit/experimental.dart';
 import 'package:genkit/genkit.dart';
 
+import '../web/page_fetcher.dart';
 import 'importer_tools.dart';
-import 'page_fetcher.dart';
 
 const _system = '''
 You import the agenda of a conference into Lanyard, a conference app. Answer in

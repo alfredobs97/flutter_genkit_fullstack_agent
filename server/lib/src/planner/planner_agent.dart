@@ -2,7 +2,7 @@ import 'package:conference_contract/conference_contract.dart';
 import 'package:genkit/experimental.dart';
 import 'package:genkit/genkit.dart';
 
-import 'device_tools.dart';
+import '../device_tools.dart';
 import 'planner_tools.dart';
 
 const _system = '''

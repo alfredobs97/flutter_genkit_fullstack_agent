@@ -6,8 +6,15 @@ import 'package:html/parser.dart' as html;
 typedef PageLink = ({String label, String url});
 
 const _ignoredTags = {
-  'script', 'style', 'svg', 'noscript', 'template', 'iframe', 'canvas', //
-  'head', 'select',
+  'canvas',
+  'head',
+  'iframe',
+  'noscript',
+  'script',
+  'select',
+  'style',
+  'svg',
+  'template',
 };
 
 const _blockTags = {
@@ -18,9 +25,25 @@ const _blockTags = {
   'br',
   'button',
   'dd',
-  'details', //
-  'div', 'dl', 'dt', 'figure', 'figcaption', 'footer', 'form', 'header', 'hr',
-  'main', 'nav', 'ol', 'p', 'pre', 'section', 'summary', 'table', 'ul',
+  'details',
+  'div',
+  'dl',
+  'dt',
+  'figcaption',
+  'figure',
+  'footer',
+  'form',
+  'header',
+  'hr',
+  'main',
+  'nav',
+  'ol',
+  'p',
+  'pre',
+  'section',
+  'summary',
+  'table',
+  'ul',
 };
 
 typedef PageContent = ({

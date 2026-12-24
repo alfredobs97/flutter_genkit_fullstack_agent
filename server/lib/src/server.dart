@@ -7,10 +7,10 @@ import 'package:genkit/io.dart';
 import 'package:logging/logging.dart';
 
 import 'device_tools.dart';
-import 'importer_agent.dart';
-import 'page_fetcher.dart';
-import 'planner_agent.dart';
+import 'importer/importer_agent.dart';
+import 'planner/planner_agent.dart';
 import 'sample_site.dart';
+import 'web/page_fetcher.dart';
 
 final _log = Logger('conference_server');
 

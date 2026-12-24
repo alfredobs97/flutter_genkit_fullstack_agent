@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:conference_contract/conference_contract.dart';
 
-import 'public_address.dart';
+import 'web/public_address.dart';
 
 /// Whether [url] points to the sample website, seen from this computer, an
 /// emulator or a phone in the same network.
