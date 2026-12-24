@@ -4,9 +4,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../agent/agent_runner.dart';
 import '../../agent/agents.dart';
+import '../design/colors.dart';
 import '../design/layout.dart';
 import '../design/sticker.dart';
-import '../design/theme.dart';
 import 'chat_cards.dart';
 import 'run_status.dart';
 import 'under_the_hood.dart';

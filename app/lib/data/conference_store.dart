@@ -209,25 +209,7 @@ class ConferenceStore extends ChangeNotifier {
     Iterable<String> talkIds, {
     required int minutesBefore,
   }) async {
-    final conference = _conference;
-    final due = <Talk, DateTime>{};
-    final problems = <String>[];
-    for (final id in talkIds.toSet()) {
-      final talk = _talks[id];
-      if (talk == null) {
-        problems.add('"$id" is not in the agenda.');
-        continue;
-      }
-      final at = toMoment(
-        talk.startsAt,
-        conference?.timeZone,
-      ).subtract(Duration(minutes: minutesBefore));
-      if (at.isAfter(_now())) {
-        due[talk] = at;
-      } else {
-        problems.add('It is too late to remind you of "${talk.title}".');
-      }
-    }
+    final (:due, :problems) = _dueReminders(talkIds, minutesBefore);
 
     // The person can go on using the app while the system schedules.
     final starred = favoriteTalkIds;
@@ -267,6 +249,32 @@ class ConferenceStore extends ChangeNotifier {
       scheduled: scheduled.where(_reminded.contains).toList(),
       problem: problems.isEmpty ? null : problems.join(' '),
     );
+  }
+
+  /// When to remind of each talk, and why some cannot have a reminder.
+  ({Map<Talk, DateTime> due, List<String> problems}) _dueReminders(
+    Iterable<String> talkIds,
+    int minutesBefore,
+  ) {
+    final due = <Talk, DateTime>{};
+    final problems = <String>[];
+    for (final id in talkIds.toSet()) {
+      final talk = _talks[id];
+      if (talk == null) {
+        problems.add('"$id" is not in the agenda.');
+        continue;
+      }
+      final at = toMoment(
+        talk.startsAt,
+        _conference?.timeZone,
+      ).subtract(Duration(minutes: minutesBefore));
+      if (at.isAfter(_now())) {
+        due[talk] = at;
+      } else {
+        problems.add('It is too late to remind you of "${talk.title}".');
+      }
+    }
+    return (due: due, problems: problems);
   }
 
   Future<void> cancelReminders() async {

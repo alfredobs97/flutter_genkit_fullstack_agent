@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'sticker.dart';
+import 'button_edge.dart';
 
 /// One choice out of a few, as a pill with an outlined thumb.
 class PillTabs<T> extends StatelessWidget {

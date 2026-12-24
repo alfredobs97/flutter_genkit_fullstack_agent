@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../agent/agent_runner.dart';
+import '../design/colors.dart';
 import '../design/device_card.dart';
-import '../design/theme.dart';
 
 class ErrorCard extends StatelessWidget {
   const ErrorCard({

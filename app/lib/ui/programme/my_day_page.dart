@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../agent/agents.dart';
 import '../../data/conference_store.dart';
 import '../../data/talk_times.dart';
+import '../design/colors.dart';
 import '../design/layout.dart';
 import '../design/sticker.dart';
 import '../design/theme.dart';

@@ -3,7 +3,7 @@ import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lanyard/ui/design/theme.dart';
+import 'package:lanyard/ui/design/colors.dart';
 
 /// The source of the app icon. Change the drawing here, then write all sizes
 /// from `app/` with `fvm flutter test tool/app_icon.dart`.

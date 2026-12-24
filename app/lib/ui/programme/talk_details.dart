@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../agent/agents.dart';
 import '../../data/talk_times.dart';
+import '../design/colors.dart';
 import '../design/sticker.dart';
 import '../design/theme.dart';
 import 'room_colors.dart';

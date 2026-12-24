@@ -2,8 +2,8 @@ import 'package:conference_contract/conference_contract.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/conference_store.dart';
-import '../design/sticker.dart';
-import '../design/theme.dart';
+import '../design/button_edge.dart';
+import '../design/colors.dart';
 
 /// The same [ConferenceStore.updateFavorites] that the agent calls.
 void toggleStar(ConferenceStore store, Talk talk) => store.isFavorite(talk.id)

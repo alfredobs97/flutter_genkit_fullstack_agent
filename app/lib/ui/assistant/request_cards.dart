@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../agent/chat_items.dart';
 import '../../data/conference_store.dart';
+import '../design/colors.dart';
 import '../design/device_card.dart';
 import '../design/theme.dart';
 

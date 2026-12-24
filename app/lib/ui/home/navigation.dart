@@ -1,8 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../design/button_edge.dart';
+import '../design/colors.dart';
 import '../design/pill_tabs.dart';
 import '../design/sticker.dart';
-import '../design/theme.dart';
 
 enum HomeTab {
   agenda('Agenda', Icons.calendar_today_outlined),

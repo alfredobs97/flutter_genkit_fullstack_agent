@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../design/colors.dart';
 import '../design/sticker.dart';
-import '../design/theme.dart';
 
 /// Title, tools and actions in one line. On a phone the [tools] wait behind a
 /// search button.

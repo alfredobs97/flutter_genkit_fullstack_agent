@@ -4,8 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../agent/agents.dart';
 import '../../agent/chat_items.dart';
 import '../../data/conference_store.dart';
+import '../design/colors.dart';
 import '../design/sticker.dart';
-import '../design/theme.dart';
 
 /// Talks that the agent starred or unstarred, by id, while that can be undone.
 Map<String, String> agentTags(Agents agents) {

@@ -1,7 +1,7 @@
 import 'dart:ui';
 
 import '../../data/conference_store.dart';
-import '../design/theme.dart';
+import '../design/colors.dart';
 
 /// Rooms keep their colour in every view of the same conference.
 Color Function(String? room) roomColorsOf(ConferenceStore store) {

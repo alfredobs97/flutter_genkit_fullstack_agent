@@ -2,6 +2,7 @@ import 'package:conference_contract/conference_contract.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/talk_times.dart';
+import '../design/colors.dart';
 import '../design/sticker.dart';
 import '../design/theme.dart';
 import 'time_labels.dart';
