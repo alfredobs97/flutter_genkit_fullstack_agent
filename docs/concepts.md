@@ -459,7 +459,7 @@ A device result is a request body like any other. On resume, Genkit checks that 
 
 ### CORS
 
-CORS matters only when the app runs in a browser, as Flutter web does. Genkit sends no CORS headers until you pass `CorsOptions`. By default, those options allow any origin, which suits local development. In production, list your own origins.
+CORS matters only when the app runs in a browser, as Flutter web does. Genkit sends no CORS headers until you pass `CorsOptions`. By default, those options allow any origin, which suits local development. In production, list your own origins. Here, that is the `ALLOWED_ORIGINS` variable.
 
 Genkit's JavaScript client also sends an `X-Genkit-Stream-Id` header when it streams. It is not in the default `allowedHeaders`, so a server for that client must add it, as this one does. The Dart client in `genkit` 1.0.3 does not send it.
 
@@ -526,7 +526,7 @@ Limits of this example:
 
 - **Reading:** no JavaScript, images, or PDF, and 400 sessions at most. See the [survey](#survey-of-real-websites).
 - **Correctness:** code checks that an agenda and a plan are possible, not that they are right. The model could also leave a commitment out of `proposePlan`. See [The two loops](#the-two-loops).
-- **Size:** requests grow with the conversation, and the server has no limit on request size.
+- **Size:** requests grow with the conversation, and the server refuses those over 8 MB.
 - **Production:** no login and no rate limits.
 - **Not measured:** the cost, and imports of more than 79 sessions. See [Runs with Gemini](#runs-with-gemini).
 

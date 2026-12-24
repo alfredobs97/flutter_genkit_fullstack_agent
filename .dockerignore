@@ -1,0 +1,11 @@
+# The image holds the server and the contract, never the Flutter app.
+*
+!pubspec.yaml
+!pubspec.lock
+!server/
+!packages/
+
+**/.env*
+**/.dart_tool/
+**/build/
+**/test/

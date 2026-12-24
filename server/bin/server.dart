@@ -27,10 +27,7 @@ Future<void> main(List<String> arguments) async {
     exitCode = 64;
     return;
   }
-  final modelNames = [
-    for (final name in (env['GEMINI_MODEL'] ?? _defaultModels).split(','))
-      if (name.trim().isNotEmpty) name.trim(),
-  ];
+  final modelNames = _list(env['GEMINI_MODEL'] ?? _defaultModels);
   if (modelNames.isEmpty && !isDemo) {
     stderr.writeln(
       'GEMINI_MODEL has no model names. Write one or several, separated by '
@@ -68,7 +65,9 @@ Future<void> main(List<String> arguments) async {
     ai,
     model: model,
     port: int.tryParse(env['PORT'] ?? '') ?? 8080,
+    allowedOrigins: _list(env['ALLOWED_ORIGINS'] ?? '*'),
   );
+  _stopWhenAsked(server);
 
   final origin = 'http://localhost:${server.port}';
   stdout.writeln(
@@ -77,4 +76,22 @@ Future<void> main(List<String> arguments) async {
     '  $origin$plannerAgentPath\n'
     'Sample conference website: $origin$sampleSitePath',
   );
+}
+
+/// The values of a variable that has commas between them.
+List<String> _list(String values) => [
+  for (final value in values.split(','))
+    if (value.trim().isNotEmpty) value.trim(),
+];
+
+/// Hosts such as Cloud Run send SIGTERM and wait some seconds before they stop a
+/// server. Requests that already started can use them to finish.
+void _stopWhenAsked(HttpServer server) {
+  if (Platform.isWindows) return; // It has no SIGTERM.
+  ProcessSignal.sigterm.watch().first.then((_) {
+    stdout.writeln('Stopping after the open requests.');
+    // No exit() here, because close() does not wait for the open requests. The
+    // program ends by itself when they do.
+    server.close();
+  });
 }

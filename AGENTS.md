@@ -9,6 +9,7 @@ Lanyard is a teaching example of Genkit full-stack agents: a Flutter conference 
 - `app/`: the Flutter app, its manual UI, and the device tools
 - `docs/concepts.md`: the ideas behind the design
 - `docs/verification.md`: how to run the app on a device and check it
+- `Dockerfile`, `docs/deployment.md`: the server as a container, without the app
 - `docs/agentic-testing.md`: why and how coding agents test the app
 
 ## Commands

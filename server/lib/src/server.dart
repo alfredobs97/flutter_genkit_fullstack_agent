@@ -14,25 +14,30 @@ import 'web/page_fetcher.dart';
 
 final _log = Logger('conference_server');
 
-/// Lets Flutter web, which runs on another origin, call the agents.
-const _cors = CorsOptions(
-  allowedHeaders: [
-    'Content-Type',
-    'Accept',
-    'Authorization',
-    'X-Genkit-Stream-Id',
-  ],
-);
+/// The whole conversation travels with every request. This leaves room for a long
+/// one, and stops a request that would fill the memory.
+const _maxRequestBytes = 8 * 1024 * 1024;
 
 /// Serves both agents and the sample conference website.
 ///
-/// Pass [port] 0 to let the system choose a free one.
+/// Pass [port] 0 to let the system choose a free one. Flutter web runs on another
+/// origin, so browsers only let it call the agents from the [allowedOrigins].
 Future<HttpServer> serveConference(
   Genkit ai, {
   required ModelRef model,
   int port = 8080,
   InternetAddress? host,
+  List<String> allowedOrigins = const ['*'],
 }) async {
+  final cors = CorsOptions(
+    allowedOrigins: allowedOrigins,
+    allowedHeaders: const [
+      'Content-Type',
+      'Accept',
+      'Authorization',
+      'X-Genkit-Stream-Id',
+    ],
+  );
   final server = await HttpServer.bind(host ?? InternetAddress.anyIPv4, port);
   final askUser = defineAskUser(ai);
   final importer = defineImporterAgent(
@@ -53,7 +58,12 @@ Future<HttpServer> serveConference(
         // reject.
         request.response.contentLength = 0;
       }
-      if (await router.handleHttpRequest(request, cors: _cors)) return;
+      // A chunked request does not say its length, and is not limited here.
+      if (request.contentLength > _maxRequestBytes) {
+        request.response.statusCode = HttpStatus.requestEntityTooLarge;
+        return await request.response.close();
+      }
+      if (await router.handleHttpRequest(request, cors: cors)) return;
       final page = request.method == 'GET'
           ? samplePage(request.uri.path)
           : null;

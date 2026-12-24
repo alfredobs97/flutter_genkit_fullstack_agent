@@ -68,7 +68,7 @@ fvm flutter run -d chrome
 Tap **Load the sample conference**, open the assistant, and write `Plan my day`.
 
 > [!WARNING]
-> This is an educational project, not a product. There is no hosted backend and no login, so run it only on your own computer. The Genkit agents API is **experimental**: this code was written for `genkit` 1.0.3, and a minor release can break it.
+> This is an educational project, not a product. There is no hosted backend and no login, so run it on your own computer. If you want to deploy the server, read [this](docs/deployment.md) first. The Genkit agents API is **experimental**: this code was written for `genkit` 1.0.3, and a minor release can break it.
 
 New to these ideas? Read the [concepts guide](docs/concepts.md).
 
@@ -245,6 +245,7 @@ In December 2026 we imported the first two with Gemini. DjangoCon gave all 79 se
 | `GEMINI_API_KEY` | None | Required, except with `--demo` |
 | `GEMINI_MODEL` | Four models, see below | One model, or several with commas between them, in order |
 | `PORT` | `8080` | Another port. Change `SERVER_URL` to match |
+| `ALLOWED_ORIGINS` | `*` | The websites that can call the server from a browser, with commas between them |
 
 - **Why on the server?** Anyone who has your app can extract a key from it, even one passed with `--dart-define`.
 - **Which model answers?** The first one that can: `gemini-4-hydrogen`, `gemini-helium`, `gemini-3.8-flash`, then `gemini-3.5-flash-lite`. All had a free tier in December 2026. When one has no quota left, is overloaded, or says nothing for 45 seconds, [the next one takes over](docs/concepts.md#several-models-in-a-chain). The server log shows which one answered.
@@ -369,6 +370,7 @@ for (var round = 0; response.interrupts.isNotEmpty; round++) {
 
 ```text
 .
+├── Dockerfile                      The server and the contract, without the app
 ├── packages/conference_contract/   Shared tool names, schemas, state, and sample data
 ├── server/
 │   ├── bin/server.dart             Entry point: key, model, port
@@ -410,7 +412,7 @@ for (var round = 0; response.interrupts.isNotEmpty; round++) {
 
 - **Few runs with Gemini.** We tried [three websites and one day](docs/concepts.md#runs-with-gemini) mostly with one model, and not from the app itself. Demo mode and the tests use scripted models.
 - **No JavaScript rendering**, and 400 sessions at most per conference.
-- **No login, rate limits, or request size limit.**
+- **No login or rate limits.**
 - **Android reminders can be late**, by up to an hour. Lanyard does not ask for the permission for exact alarms.
 - **The model can be wrong.** Code checks ids, dates, and overlaps, not whether a talk was read correctly.
 - **Web pages are untrusted.** Two agents reduce the damage of a hostile page but do not remove it.
@@ -429,6 +431,7 @@ With [Marionette](https://github.com/leancodepl/marionette_mcp), your coding age
 - [Concepts](docs/concepts.md): the ideas behind full-stack agents
 - [Test the app with a coding agent](docs/agentic-testing.md): Marionette MCP, a real case, and tips for your own app
 - [Check the app on a device](docs/verification.md): the practical checklist
+- [Deploy the server](docs/deployment.md): the container, without the app
 
 ## License
 

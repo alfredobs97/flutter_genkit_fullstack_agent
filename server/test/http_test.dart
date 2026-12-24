@@ -35,7 +35,10 @@ void main() {
   late HttpServer server;
   late AgentApi<PlannerState> planner;
 
-  Future<void> start(List<Object> steps) async {
+  Future<void> start(
+    List<Object> steps, {
+    List<String> allowedOrigins = const ['*'],
+  }) async {
     final ai = Genkit();
     script = ScriptedModel(ai, steps);
     server = await serveConference(
@@ -43,6 +46,7 @@ void main() {
       model: script.model,
       host: InternetAddress.loopbackIPv4,
       port: 0,
+      allowedOrigins: allowedOrigins,
     );
     planner = remoteAgent<PlannerState>(
       url: 'http://localhost:${server.port}$plannerAgentPath',
@@ -312,5 +316,30 @@ void main() {
       response.headers.value('access-control-allow-headers'),
       contains('X-Genkit-Stream-Id'),
     );
+  });
+
+  test('only the allowed origins may call from a browser', () async {
+    await start([], allowedOrigins: ['https://lanyard.example']);
+    Future<String?> allowed(String origin) async {
+      final request = http.Request(
+        'OPTIONS',
+        Uri.parse('http://localhost:${server.port}$plannerAgentPath'),
+      )..headers['origin'] = origin;
+      final response = await request.send();
+      return response.headers['access-control-allow-origin'];
+    }
+
+    expect(await allowed('https://lanyard.example'), 'https://lanyard.example');
+    expect(await allowed('https://other.example'), isNull);
+  });
+
+  test('refuses a request that is too big', () async {
+    await start([]);
+    final response = await http.post(
+      Uri.parse('http://localhost:${server.port}$plannerAgentPath'),
+      body: List.filled(9 * 1024 * 1024, 0),
+    );
+    expect(response.statusCode, HttpStatus.requestEntityTooLarge);
+    expect(script.requests, isEmpty);
   });
 }
