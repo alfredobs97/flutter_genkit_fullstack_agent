@@ -373,16 +373,19 @@ for (var round = 0; response.interrupts.isNotEmpty; round++) {
 ├── server/
 │   ├── bin/server.dart             Entry point: key, model, port
 │   ├── lib/src/
-│   │   ├── server.dart             Serves both agents and the sample website
-│   │   ├── importer_agent.dart     The agent that reads websites
-│   │   ├── importer_tools.dart     fetchPage and publishAgenda
-│   │   ├── planner_agent.dart      The agent that plans the day
-│   │   ├── planner_tools.dart      getAgenda and proposePlan
-│   │   ├── device_tools.dart       Tools declared here, run by the app
-│   │   ├── model_chain.dart        Tries the next model when one cannot answer
-│   │   ├── plan_checker.dart       Finds overlaps in a plan, in code
-│   │   ├── page_fetcher.dart       Downloads public pages safely
-│   │   ├── page_text.dart          Turns HTML and JSON into compact text
+│   │   ├── server.dart            Serves both agents and the sample website
+│   │   ├── device_tools.dart      Tools declared here, run by the app
+│   │   ├── model_chain.dart       Tries the next model when one cannot answer
+│   │   ├── importer/
+│   │   │   ├── importer_agent.dartThe agent that reads websites
+│   │   │   └── importer_tools.dartfetchPage and publishAgenda
+│   │   ├── planner/
+│   │   │   ├── planner_agent.dart The agent that plans the day
+│   │   │   ├── planner_tools.dart getAgenda and proposePlan
+│   │   │   └── plan_checker.dart  Finds overlaps in a plan, in code
+│   │   ├── web/
+│   │   │   ├── page_fetcher.dart  Downloads public pages safely
+│   │   │   └── page_text.dart     Turns HTML and JSON into compact text
 │   │   └── demo/                   Scripted model for --demo; skip it when learning
 │   └── test/                       Tests, no key needed
 ├── app/lib/
