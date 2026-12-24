@@ -27,6 +27,18 @@ Future<void> main(List<String> arguments) async {
     exitCode = 64;
     return;
   }
+  final modelNames = [
+    for (final name in (env['GEMINI_MODEL'] ?? _defaultModels).split(','))
+      if (name.trim().isNotEmpty) name.trim(),
+  ];
+  if (modelNames.isEmpty && !isDemo) {
+    stderr.writeln(
+      'GEMINI_MODEL has no model names. Write one or several, separated by '
+      'commas, or remove it to use the default ones.',
+    );
+    exitCode = 64;
+    return;
+  }
 
   Logger.root.onRecord.listen(
     (record) => stdout.writeln(
@@ -47,14 +59,10 @@ Future<void> main(List<String> arguments) async {
   } else {
     // Passed explicitly because the plugin prefers GOOGLE_API_KEY.
     ai = Genkit(plugins: [googleAI(apiKey: apiKey)]);
-    final names = (env['GEMINI_MODEL'] ?? _defaultModels).split(',');
     model = defineModelChain(ai, [
-      for (final name in names)
-        if (name.trim().isNotEmpty) googleAI.gemini(name.trim()),
+      for (final name in modelNames) googleAI.gemini(name),
     ]);
-    stdout.writeln(
-      'Models, in order: ${names.map((n) => n.trim()).join(', ')}',
-    );
+    stdout.writeln('Models, in order: ${modelNames.join(', ')}');
   }
   final server = await serveConference(
     ai,
